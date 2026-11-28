@@ -6,11 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:test": "cross-env NODE_ENV=test next build",
+    "start:test": "cross-env NODE_ENV=test next start",
     "lint": "eslint",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:store": "playwright test --project=store",
     "test:e2e:admin": "playwright test --project=admin",
+    "db:test:reset": "supabase db reset",
+    "db:test:seed": "node scripts/seed-test-data.mjs",
     "verify:invoice-pdf": "tsx scripts/verify-invoice-pdf.mjs"
   },
   "dependencies": {
@@ -48,6 +52,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
     "tailwindcss": "^4",

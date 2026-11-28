@@ -1,0 +1,216 @@
+
+> store@0.1.0 test:e2e
+> playwright test
+
+
+[2mRunning [22m184[2m tests using [22m1[2m worker[22m
+
+[1A[2K[1/184] [setup] › tests\global.setup.ts:7:6 › authenticate as admin
+[1A[2K[2/184] [store] › tests\store\cart.spec.ts:6:7 › Cart page › empty cart shows empty state and suggestions
+[1A[2K[3/184] [store] › tests\store\cart.spec.ts:16:7 › Cart page › cart shows added product
+[1A[2K[4/184] [store] › tests\store\cart.spec.ts:25:7 › Cart page › subtotal formatted as PKR with en-US locale
+[1A[2K[5/184] [store] › tests\store\cart.spec.ts:38:7 › Cart page › quantity increment increases subtotal
+[1A[2K[6/184] [store] › tests\store\cart.spec.ts:55:7 › Cart page › removing item from cart returns empty state when last item
+[1A[2K[7/184] [store] › tests\store\cart.spec.ts:69:7 › Cart page › cart cross-sell suggestions render when cart is empty
+[1A[2K[8/184] [store] › tests\store\cart.spec.ts:83:7 › Cart page › Proceed to Checkout button navigates to checkout
+[1A[2K[9/184] [store] › tests\store\checkout-otp.spec.ts:20:7 › Checkout email OTP verification › blurring the email field alone does not send a code
+[1A[2K[10/184] [store] › tests\store\checkout-otp.spec.ts:30:7 › Checkout email OTP verification › clicking the send button sends exactly one code
+[1A[2K[11/184] [store] › tests\store\checkout-otp.spec.ts:46:7 › Checkout email OTP verification › clicking send with an empty or invalid email shows a validation message and sends nothing
+[1A[2K[12/184] [store] › tests\store\checkout-otp.spec.ts:66:7 › Checkout email OTP verification › rapid repeated clicks before the first send resolves produce exactly one call
+[1A[2K[13/184] [store] › tests\store\checkout-otp.spec.ts:87:7 › Checkout email OTP verification › correct code marks email verified
+[1A[2K[14/184] [store] › tests\store\checkout-otp.spec.ts:97:7 › Checkout email OTP verification › wrong code shows error and does not verify
+[1A[2K[15/184] [store] › tests\store\checkout-otp.spec.ts:112:7 › Checkout email OTP verification › submitting order without verifying email is blocked
+[1A[2K[16/184] [store] › tests\store\checkout-otp.spec.ts:129:7 › Checkout email OTP verification › resend is rate-limited by an 80-second cooldown after first send
+[1A[2K[17/184] [store] › tests\store\checkout-otp.spec.ts:144:7 › Checkout email OTP verification › server rate-limit error from send is surfaced to the customer
+[1A[2K[18/184] [store] › tests\store\checkout-otp.spec.ts:163:7 › Checkout email OTP verification › changing a verified email resets verification
+[1A[2K[19/184] [store] › tests\store\checkout-otp.spec.ts:175:7 › Checkout email OTP verification › changing the email after a code is sent (before verifying) resets the cooldown and code box
+[1A[2K[20/184] [store] › tests\store\checkout-otp.spec.ts:190:7 › Checkout email OTP verification › spam/junk folder guidance is visible while waiting for a code
+[1A[2K[21/184] [store] › tests\store\checkout-otp.spec.ts:200:7 › Checkout email OTP verification › switching tabs during the cooldown preserves cart, form, and cooldown state
+[1A[2K[22/184] [store] › tests\store\checkout-safepay.spec.ts:22:7 › Safepay payment — checkout redirect › online payment options are visible at checkout
+[1A[2K[23/184] [store] › tests\store\checkout-safepay.spec.ts:28:7 › Safepay payment — checkout redirect › selecting card and submitting redirects to Safepay checkout URL
+[1A[2K[24/184] [store] › tests\store\checkout-safepay.spec.ts:46:7 › Safepay payment — checkout redirect › gateway down response offers manual payment fallback instead of order
+[1A[2K[25/184] [store] › tests\store\checkout-safepay.spec.ts:63:7 › Safepay payment — checkout redirect › tracker API error keeps customer on checkout with message
+[1A[2K[26/184] [store] › tests\store\checkout-safepay.spec.ts:84:7 › Safepay webhook — signature enforcement › webhook with invalid signature is rejected or flagged
+[1A[2K[27/184] [store] › tests\store\checkout-safepay.spec.ts:95:7 › Safepay webhook — signature enforcement › webhook with unknown tracker token never updates an order
+[1A[2K[28/184] [store] › tests\store\checkout-safepay.spec.ts:103:7 › Safepay webhook — signature enforcement › webhook with non-payment status is acknowledged without side effects
+[1A[2K[29/184] [store] › tests\store\checkout.spec.ts:7:7 › Checkout page › empty cart redirects to /cart
+[1A[2K[30/184] [store] › tests\store\checkout.spec.ts:14:7 › Checkout page › checkout form renders all required fields
+[1A[2K[31/184] [store] › tests\store\checkout.spec.ts:24:7 › Checkout page › invalid phone number shows validation error
+[1A[2K[32/184] [store] › tests\store\checkout.spec.ts:35:7 › Checkout page › valid phone number clears phone error
+[1A[2K[33/184] [store] › tests\store\checkout.spec.ts:48:7 › Checkout page › email field is required
+[1A[2K[34/184] [store] › tests\store\checkout.spec.ts:73:7 › Checkout page › city selection updates delivery charge
+[1A[2K[35/184] [store] › tests\store\checkout.spec.ts:85:7 › Checkout page › COD payment option is selectable
+[1A[2K[36/184] [store] › tests\store\checkout.spec.ts:96:7 › Checkout page › order summary shows cart item and total
+[1A[2K[37/184] [store] › tests\store\checkout.spec.ts:105:7 › Checkout page › successful COD order redirects to confirmation
+[1A[2K[38/184] [store] › tests\store\home.spec.ts:9:7 › Home page › renders hero section with Shop Now CTA
+[1A[2K[39/184] [store] › tests\store\home.spec.ts:14:7 › Home page › Shop Now navigates to /shop
+[1A[2K[40/184] [store] › tests\store\home.spec.ts:19:7 › Home page › trust bar renders all 5 items
+[1A[2K[41/184] [store] › tests\store\home.spec.ts:27:7 › Home page › product sections render when products exist
+[1A[2K[42/184] [store] › tests\store\home.spec.ts:39:7 › Home page › sale banner is visible when a sale is active
+[1A[2K[43/184] [store] › tests\store\home.spec.ts:52:7 › Home page › navigation header links are present
+[1A[2K[44/184] [store] › tests\store\home.spec.ts:56:7 › Home page › footer renders brand name
+[1A[2K[45/184] [store] › tests\store\merchandising-consistency.spec.ts:34:7 › Merchandising — cross-page consistency › Best Seller product set is identical across Shop and Homepage
+[1A[2K[46/184] [store] › tests\store\merchandising-consistency.spec.ts:55:7 › Merchandising — cross-page consistency › Trending product set is identical across Shop and Homepage
+[1A[2K[47/184] [store] › tests\store\merchandising-consistency.spec.ts:70:7 › Merchandising — cross-page consistency › Just Dropped product set is identical across Shop and Homepage
+[1A[2K[48/184] [store] › tests\store\merchandising-consistency.spec.ts:85:7 › Merchandising — cross-page consistency › a Featured product appears in its own distinct section on the homepage
+[1A[2K[49/184] [store] › tests\store\order-confirmation.spec.ts:19:7 › Order confirmation page › COD order redirects to /order/[id] with a ZD- order number
+[1A[2K[50/184] [store] › tests\store\order-confirmation.spec.ts:42:7 › Order confirmation page › confirmation shows customer name
+[1A[2K[51/184] [store] › tests\store\order-confirmation.spec.ts:48:7 › Order confirmation page › confirmation shows the ordered item
+[1A[2K[52/184] [store] › tests\store\order-confirmation.spec.ts:54:7 › Order confirmation page › confirmation shows payment method
+[1A[2K[53/184] [store] › tests\store\order-confirmation.spec.ts:62:7 › Order confirmation page › WhatsApp contact link is present
+[1A[2K[54/184] [store] › tests\store\order-confirmation.spec.ts:70:7 › Order confirmation — negative paths › unknown order UUID shows not-found message, no data leak
+[1A[2K[55/184] [store] › tests\store\product-gallery.spec.ts:30:7 › Product gallery — swipe navigation (US1) › swiping left advances to the next image
+[1A[2K[56/184] [store] › tests\store\product-gallery.spec.ts:47:7 › Product gallery — swipe navigation (US1) › swiping right returns to the previous image
+[1A[2K[57/184] [store] › tests\store\product-gallery.spec.ts:59:7 › Product gallery — swipe navigation (US1) › fullscreen zoom view supports swipe navigation independently
+[1A[2K[58/184] [store] › tests\store\product-gallery.spec.ts:73:7 › Product gallery — swipe navigation (US1) › a single-image product shows no arrow controls
+[1A[2K[59/184] [store] › tests\store\product-gallery.spec.ts:105:7 › Product gallery — color-to-image matching (US2) › selecting a color with no tagged image leaves the gallery unaffected
+[1A[2K[60/184] [store] › tests\store\product.spec.ts:14:7 › Product detail page › renders product name and price
+[1A[2K[61/184] [store] › tests\store\product.spec.ts:23:7 › Product detail page › Back to Shop link navigates correctly
+[1A[2K[62/184] [store] › tests\store\product.spec.ts:30:7 › Product detail page › product image gallery renders
+[1A[2K[63/184] [store] › tests\store\product.spec.ts:36:7 › Product detail page › size selector and add to cart flow
+[1A[2K[64/184] [store] › tests\store\product.spec.ts:54:7 › Product detail page › add to cart updates header cart count
+[1A[2K[65/184] [store] › tests\store\product.spec.ts:83:7 › Product detail page › sold-out product shows Sold Out overlay and Notify Me button
+[1A[2K[66/184] [store] › tests\store\product.spec.ts:100:7 › Product detail page › last chance product shows urgency text
+[1A[2K[67/184] [store] › tests\store\product.spec.ts:117:7 › Product detail page › sale product shows discounted price and savings
+[1A[2K[68/184] [store] › tests\store\product.spec.ts:132:7 › Product detail page › related products section renders
+[1A[2K[69/184] [store] › tests\store\product.spec.ts:144:7 › Product detail page › reviews section renders
+[1A[2K[70/184] [store] › tests\store\promo-popups.spec.ts:5:7 › Promo popups (US5) › free-delivery popup appears once per session on the homepage, then does not repeat
+[1A[2K[71/184] [store] › tests\store\promo-popups.spec.ts:21:7 › Promo popups (US5) › a fresh session allows the popup to reappear
+[1A[2K[72/184] [store] › tests\store\returns.spec.ts:10:7 › Returns page › returns page renders policy and request form
+[1A[2K[73/184] [store] › tests\store\returns.spec.ts:18:7 › Returns page › submit button is disabled until required fields are filled
+[1A[2K[74/184] [store] › tests\store\returns.spec.ts:24:7 › Returns page › valid return request shows received confirmation
+[1A[2K[75/184] [store] › tests\store\returns.spec.ts:41:7 › Returns page › server rejection shows error, not false confirmation
+[1A[2K[76/184] [store] › tests\store\returns.spec.ts:60:7 › Cancel order page › cancel-order page renders form with reasons
+[1A[2K[77/184] [store] › tests\store\returns.spec.ts:67:7 › Cancel order page › valid cancellation request shows received confirmation
+[1A[2K[78/184] [store] › tests\store\returns.spec.ts:80:7 › Cancel order page › unknown order number shows server error message
+[1A[2K[79/184] [store] › tests\store\shop.spec.ts:9:7 › Shop page › renders Women's Collection heading
+[1A[2K[80/184] [store] › tests\store\shop.spec.ts:13:7 › Shop page › product grid loads with at least one product
+[1A[2K[81/184] [store] › tests\store\shop.spec.ts:20:7 › Shop page › section tab strip renders
+[1A[2K[82/184] [store] › tests\store\shop.spec.ts:28:7 › Shop page › search filters product list
+[1A[2K[83/184] [store] › tests\store\shop.spec.ts:43:7 › Shop page › clearing search restores full list
+[1A[2K[84/184] [store] › tests\store\shop.spec.ts:58:7 › Shop page › price filter limits visible products
+[1A[2K[85/184] [store] › tests\store\shop.spec.ts:74:7 › Shop page › clicking a product card navigates to product detail
+[1A[2K[86/184] [store] › tests\store\shop.spec.ts:82:7 › Shop page › mobile filter drawer opens and closes
+[1A[2K[87/184] [store] › tests\store\shop.spec.ts:98:7 › Shop — section tabs › Trending tab shows trending products
+[1A[2K[88/184] [store] › tests\store\shop.spec.ts:105:7 › Shop — section tabs › New Arrivals tab shows new arrival products
+[1A[2K[89/184] [store] › tests\store\shop.spec.ts:114:7 › Shop — section tabs › Last Chance tab shows low-stock products
+[1A[2K[90/184] [admin] › tests\admin\analytics.spec.ts:14:7 › Admin analytics dashboard › analytics page renders heading without page error
+[1A[2K[91/184] [admin] › tests\admin\analytics.spec.ts:23:7 › Admin analytics dashboard › all five tabs are present
+[1A[2K[92/184] [admin] › tests\admin\analytics.spec.ts:30:7 › Admin analytics dashboard › every tab switches without a client crash
+[1A[2K[93/184] [admin] › tests\admin\analytics.spec.ts:43:7 › Admin analytics dashboard › date range selector changes range without crash
+[1A[2K[94/184] [admin] › tests\admin\analytics.spec.ts:54:7 › Admin analytics dashboard › Revenue tab shows revenue figures or empty state — never an error page
+[1A[2K[95/184] [admin] › tests\admin\analytics.spec.ts:62:7 › Admin analytics dashboard › unauthenticated visit to analytics redirects to login
+[1A[2K[96/184] [admin] › tests\admin\analytics.spec.ts:71:7 › Admin analytics dashboard › Revenue tab shows the YoY widget in collapsed or expanded state
+[1A[2K[97/184] [admin] › tests\admin\analytics.spec.ts:78:7 › Admin analytics dashboard › Sales Performance tab shows the YoY widget in collapsed or expanded state
+[1A[2K[98/184] [admin] › tests\admin\analytics.spec.ts:86:7 › Admin analytics dashboard › Sales Performance tab shows Featured/New Arrival sales and badge lift sections
+[1A[2K[99/184] [admin] › tests\admin\analytics.spec.ts:96:7 › Admin analytics dashboard › Inventory tab shows the new row-level product table alongside existing content
+[1A[2K[100/184] [admin] › tests\admin\analytics.spec.ts:103:7 › Admin analytics dashboard › YoY widget state is unaffected by the range filter (regression: decoupled fetch)
+[1A[2K[101/184] [admin] › tests\admin\auth.spec.ts:9:7 › Admin auth guard › unauthenticated /admin redirects to /admin/login
+[1A[2K[102/184] [admin] › tests\admin\auth.spec.ts:14:7 › Admin auth guard › unauthenticated /admin/products redirects to /admin/login
+[1A[2K[103/184] [admin] › tests\admin\auth.spec.ts:19:7 › Admin auth guard › unauthenticated /admin/orders redirects to /admin/login
+[1A[2K[104/184] [admin] › tests\admin\auth.spec.ts:24:7 › Admin auth guard › login page renders password field and submit button
+[1A[2K[105/184] [admin] › tests\admin\auth.spec.ts:30:7 › Admin auth guard › wrong password shows Invalid password error
+[1A[2K[106/184] [admin] › tests\admin\auth.spec.ts:37:7 › Admin auth guard › correct password logs in and redirects to /admin
+[1A[2K[107/184] [admin] › tests\admin\auth.spec.ts:47:7 › Admin auth guard › logout returns to login page
+[1A[2K[108/184] [admin] › tests\admin\dark-mode.spec.ts:5:7 › Admin — Dark mode (US11) › toggling dark mode applies it across the panel and persists on reload
+[1A[2K[109/184] [admin] › tests\admin\inventory-stock-decrement.spec.ts:23:7 › Inventory — color-only variant stock decrement › ordering a color-only product decrements both stock_quantity and variant_stock[color]
+[1A[2K[110/184] [admin] › tests\admin\inventory.spec.ts:21:7 › Admin inventory (product edit) › product edit page shows stock quantity field
+[1A[2K[111/184] [admin] › tests\admin\inventory.spec.ts:28:7 › Admin inventory (product edit) › variant stock section is present
+[1A[2K[112/184] [admin] › tests\admin\inventory.spec.ts:37:7 › Admin inventory (product edit) › stock quantity input is editable
+[1A[2K[113/184] [admin] › tests\admin\inventory.spec.ts:51:7 › Admin inventory (product edit) › products list shows stock information
+[1A[2K[114/184] [admin] › tests\admin\invoices.spec.ts:11:7 › Admin invoices page › invoices page renders without error
+[1A[2K[115/184] [admin] › tests\admin\invoices.spec.ts:21:7 › Admin invoices page › invoice list shows records or an empty state
+[1A[2K[116/184] [admin] › tests\admin\invoices.spec.ts:31:7 › Admin invoices page › invoice print link opens print view
+[1A[2K[117/184] [admin] › tests\admin\invoices.spec.ts:48:7 › Admin invoices page › deleting an invoice asks for confirmation first
+[1A[2K[118/184] [admin] › tests\admin\invoices.spec.ts:63:7 › Admin invoices page › unauthenticated visit to invoices redirects to login
+[1A[2K[119/184] [admin] › tests\admin\merchandising-scoring.spec.ts:27:7 › Merchandising — Best Seller scoring (US2) › a product below the minimum sales floor never carries the Best Seller badge, even with a high score
+[1A[2K[120/184] [admin] › tests\admin\merchandising-scoring.spec.ts:40:7 › Merchandising — Best Seller scoring (US2) › a product meeting the minimum sales floor with the highest score in its comparison group carries the Best Seller badge
+[1A[2K[121/184] [admin] › tests\admin\merchandising-scoring.spec.ts:51:7 › Merchandising — Best Seller scoring (US2) › display count never exceeds the cap and is never padded with non-qualifying products
+[1A[2K[122/184] [admin] › tests\admin\merchandising-scoring.spec.ts:68:7 › Merchandising — Trending (US3) › Trending badge is driven entirely by trending_score — a product with score 0 never shows it
+[1A[2K[123/184] [admin] › tests\admin\merchandising-scoring.spec.ts:81:7 › Merchandising — Trending (US3) › admin product form no longer offers a permanent Trending toggle
+[1A[2K[124/184] [admin] › tests\admin\merchandising-scoring.spec.ts:88:7 › Merchandising — Just Dropped via restock event (US4) › restocking an existing product (stock increase via admin edit) makes it eligible for Just Dropped
+[1A[2K[125/184] [admin] › tests\admin\merchandising-scoring.spec.ts:113:7 › Merchandising — Just Dropped via restock event (US4) › a product with no restock in the freshness window does not appear in Just Dropped
+[1A[2K[126/184] [admin] › tests\admin\merchandising-scoring.spec.ts:129:7 › Merchandising — Featured (US5) › toggling a product Featured on then off correctly shows then hides it in the Featured section
+[1A[2K[127/184] [admin] › tests\admin\merchandising-scoring.spec.ts:160:7 › Merchandising — Featured (US5) › admin product form offers a Featured toggle with optional date fields
+[1A[2K[128/184] [admin] › tests\admin\merchandising-scoring.spec.ts:172:7 › Merchandising — retired manual flags (US6) › admin product form no longer offers permanent Best Seller or Trending toggles
+[1A[2K[129/184] [admin] › tests\admin\merchandising-scoring.spec.ts:178:7 › Merchandising — retired manual flags (US6) › admin edit product form no longer offers permanent Best Seller or Trending toggles
+[1A[2K[130/184] [admin] › tests\admin\mobile-long-press.spec.ts:22:7 › Admin — Mobile long-press row actions (US6) › products page hides archive icon by default at 375px, long-press reveals it
+[1A[2K[131/184] [admin] › tests\admin\mobile-long-press.spec.ts:33:7 › Admin — Mobile long-press row actions (US6) › notifications page hides archive/delete icons by default at 375px
+[1A[2K[132/184] [admin] › tests\admin\mobile-long-press.spec.ts:44:7 › Admin — Mobile long-press row actions — desktop unaffected › products page shows archive icon directly at desktop width
+[1A[2K[133/184] [admin] › tests\admin\notifications.spec.ts:11:7 › Admin notification center › notifications page renders heading without page error
+[1A[2K[134/184] [admin] › tests\admin\notifications.spec.ts:20:7 › Admin notification center › shows an empty state or notification rows, never an error page
+[1A[2K[135/184] [admin] › tests\admin\notifications.spec.ts:25:7 › Admin notification center › archived notifications section is collapsible
+[1A[2K[136/184] [admin] › tests\admin\notifications.spec.ts:36:7 › Admin notification center › permanent delete asks for confirmation before acting
+[1A[2K[137/184] [admin] › tests\admin\notifications.spec.ts:53:7 › Admin notification center › archive action removes a row from the active list
+[1A[2K[138/184] [admin] › tests\admin\notifications.spec.ts:79:7 › Admin notification center › bell/notifications nav badge reflects unread count without crashing the layout
+[1A[2K[139/184] [admin] › tests\admin\notifications.spec.ts:84:7 › Admin notification center › unauthenticated visit to notifications redirects to login
+[1A[2K[140/184] [admin] › tests\admin\orders.spec.ts:9:7 › Admin — Orders › orders page renders
+[1A[2K[141/184] [admin] › tests\admin\orders.spec.ts:13:7 › Admin — Orders › orders page shows the real status tab strip
+[1A[2K[142/184] [admin] › tests\admin\orders.spec.ts:24:7 › Admin — Orders › clicking an order opens order detail
+[1A[2K[143/184] [admin] › tests\admin\orders.spec.ts:39:7 › Admin — Orders › can change order status to Processing
+[1A[2K[144/184] [admin] › tests\admin\orders.spec.ts:58:7 › Admin — Orders › can mark order as Cancelled with reason
+[1A[2K[145/184] [admin] › tests\admin\orders.spec.ts:82:7 › Admin — Orders › cancelled order count updates in payments tab
+[1A[2K[146/184] [admin] › tests\admin\orders.spec.ts:92:7 › Admin — Dashboard › dashboard loads with KPI cards
+[1A[2K[147/184] [admin] › tests\admin\orders.spec.ts:97:7 › Admin — Dashboard › dashboard shows COD orders
+[1A[2K[148/184] [admin] › tests\admin\orders.spec.ts:106:7 › Admin — COD Management › COD page renders
+[1A[2K[149/184] [admin] › tests\admin\orders.spec.ts:111:7 › Admin — COD Management › COD page shows awaiting cash count
+[1A[2K[150/184] [admin] › tests\admin\orders.spec.ts:130:7 › Admin — Orders: Returns & Cancellations › Returns and Cancellations tabs are present
+[1A[2K[151/184] [admin] › tests\admin\orders.spec.ts:135:7 › Admin — Orders: Returns & Cancellations › Returns tab opens without error and shows requests or empty state
+[1A[2K[152/184] [admin] › tests\admin\orders.spec.ts:141:7 › Admin — Orders: Returns & Cancellations › Cancellations tab opens without error
+[1A[2K[153/184] (retries) [admin] › tests\admin\orders.spec.ts:141:7 › Admin — Orders: Returns & Cancellations › Cancellations tab opens without error[33m (retry #1)[39m
+[1A[2K[31m  1) [admin] › tests\admin\orders.spec.ts:141:7 › Admin — Orders: Returns & Cancellations › Cancellations tab opens without error [39m
+
+    [31mTest timeout of 30000ms exceeded while running "beforeEach" hook.[39m
+
+    [0m [90m 124 |[39m test[33m.[39mdescribe([32m'Admin — Orders: Returns & Cancellations'[39m[33m,[39m () [33m=>[39m {
+     [90m 125 |[39m
+    [31m[1m>[22m[39m[90m 126 |[39m   test[33m.[39mbeforeEach([36masync[39m ({ page }) [33m=>[39m {
+     [90m     |[39m        [31m[1m^[22m[39m
+     [90m 127 |[39m     [36mawait[39m page[33m.[39mgoto([32m'/admin/orders'[39m)
+     [90m 128 |[39m   })
+     [90m 129 |[39m[0m
+    [2m    at C:\Users\QC\Desktop\ecom-business-project\store\tests\admin\orders.spec.ts:126:8[22m
+
+[2m    attachment #1: [1mscreenshot[2m (image/png) [2m──────────────────────────────────────────────────────────[2m[22m
+[2m    test-results\admin-orders-Admin-—-Order-9c770-ons-tab-opens-without-error-admin\test-failed-1.png[22m
+[2m    [2m────────────────────────────────────────────────────────────────────────────────────────────────[2m[22m
+
+[2m    Error Context: test-results\admin-orders-Admin-—-Order-9c770-ons-tab-opens-without-error-admin\error-context.md[22m
+
+
+[1A[2K[154/184] [admin] › tests\admin\orders.spec.ts:147:7 › Admin — Orders: Returns & Cancellations › pending return request card shows actionable status
+[1A[2K[155/184] [admin] › tests\admin\payments.spec.ts:12:7 › Admin payments page › payments page renders heading and filter tabs
+[1A[2K[156/184] [admin] › tests\admin\payments.spec.ts:20:7 › Admin payments page › Paid filter shows only paid records or an empty state
+[1A[2K[157/184] [admin] › tests\admin\payments.spec.ts:34:7 › Admin payments page › Pending filter switches without error
+[1A[2K[158/184] [admin] › tests\admin\payments.spec.ts:41:7 › Admin payments page › archived payments section is collapsible
+[1A[2K[159/184] [admin] › tests\admin\payments.spec.ts:52:7 › Admin payments page › permanent delete asks for confirmation before acting
+[1A[2K[160/184] [admin] › tests\admin\payments.spec.ts:71:7 › Admin payments page › unauthenticated visit to payments redirects to login
+[1A[2K[161/184] [admin] › tests\admin\products.spec.ts:9:7 › Admin — Products › products list page renders
+[1A[2K[162/184] [admin] › tests\admin\products.spec.ts:13:7 › Admin — Products › Add New Product button is present
+[1A[2K[163/184] [admin] › tests\admin\products.spec.ts:21:7 › Admin — Products › product list shows product names
+[1A[2K[164/184] [admin] › tests\admin\products.spec.ts:29:7 › Admin — Products › create new product — form renders required fields
+[1A[2K[165/184] [admin] › tests\admin\products.spec.ts:42:7 › Admin — Products › new product form — is_new_arrival settings panel renders
+[1A[2K[166/184] [admin] › tests\admin\products.spec.ts:52:7 › Admin — Products › new product form — is_featured toggle renders
+[1A[2K[167/184] [admin] › tests\admin\products.spec.ts:62:7 › Admin — Products › new product form — no_restock toggle renders
+[1A[2K[168/184] [admin] › tests\admin\products.spec.ts:68:7 › Admin — Products › create product saves and redirects to product list
+[1A[2K[169/184] [admin] › tests\admin\products.spec.ts:95:7 › Admin — Products › edit product page loads with existing values
+[1A[2K[170/184] [admin] › tests\admin\products.spec.ts:110:7 › Admin — Products › edit product — is_featured toggle saves
+[1A[2K[171/184] [admin] › tests\admin\sales.spec.ts:11:7 › Admin sales page › sales page renders heading and New Sale action
+[1A[2K[172/184] [admin] › tests\admin\sales.spec.ts:17:7 › Admin sales page › New Sale opens the creation form
+[1A[2K[173/184] [admin] › tests\admin\sales.spec.ts:26:7 › Admin sales page › existing sales list shows status labels
+[1A[2K[174/184] [admin] › tests\admin\sales.spec.ts:34:7 › Admin sales page › active sale card is marked Active
+[1A[2K[175/184] [admin] › tests\admin\sales.spec.ts:42:7 › Admin sales page › unauthenticated visit to sales redirects to login
+[1A[2K[176/184] [admin] › tests\admin\settings.spec.ts:17:7 › Admin settings page › settings page renders heading and sections
+[1A[2K[177/184] [admin] › tests\admin\settings.spec.ts:24:7 › Admin settings page › delivery zones section lists city charge inputs
+[1A[2K[178/184] [admin] › tests\admin\settings.spec.ts:32:7 › Admin settings page › existing city charge input is editable
+[1A[2K[179/184] [admin] › tests\admin\settings.spec.ts:41:7 › Admin settings page › duplicate city is rejected client-side with alert
+[1A[2K[180/184] [admin] › tests\admin\settings.spec.ts:58:7 › Admin settings page › removing a city asks for confirmation first
+[1A[2K[181/184] [admin] › tests\admin\settings.spec.ts:73:7 › Admin settings page › unauthenticated visit to settings redirects to login
+[1A[2K[182/184] [admin] › tests\admin\slow-mover-consistency.spec.ts:10:7 › Admin — Slow Mover consistency (US9) › product list and sale-creation screen flag the same products as Slow Mover
+[1A[2K[183/184] [admin] › tests\admin\store-policy-toggles.spec.ts:30:7 › Admin — Store Policy Toggles (US3 free delivery, US4 cancellations) › free delivery and cancellation toggles render with default-enabled state
+[1A[2K[184/184] [admin] › tests\admin\store-policy-toggles.spec.ts:35:7 › Admin — Store Policy Toggles (US3 free delivery, US4 cancellations) › disabling free delivery removes it from checkout eligibility and homepage copy
+[1A[2K[185/184] [admin] › tests\admin\store-policy-toggles.spec.ts:56:7 › Admin — Store Policy Toggles (US3 free delivery, US4 cancellations) › disabling cancellations hides the footer link and blocks the cancel page
+[1A[2K[33m  1 flaky[39m
+[33m    [admin] › tests\admin\orders.spec.ts:141:7 › Admin — Orders: Returns & Cancellations › Cancellations tab opens without error [39m
+[33m  24 skipped[39m
+[32m  159 passed[39m[2m (18.4m)[22m

@@ -5,21 +5,35 @@ description: Use when running, debugging, or setting up the Playwright E2E suite
 
 # Running the ZADIIS E2E Suite
 
-## The one rule that matters most
+## The two rules that matter most
 
-**Never run tests against the dev server on this machine.** `next dev`
+**1. Never run tests against the dev server on this machine.** `next dev`
 (Turbopack) hangs on Windows here — it logs "Ready", accepts TCP connections,
 then never responds. Every test times out waiting for locators and a full run
-wastes an hour. Always use a production build:
+wastes an hour. Always use a production build.
+
+**2. Never run tests against the production Supabase project.** As of
+2026-07-10, E2E tests run against a local Supabase instance
+(`supabase start`), never `.env.local`'s live project. Production was
+previously polluted by ad hoc manual testing and had to be reset — see
+`store/backups/` for the pre-reset dump. Setup:
 
 ```bash
 cd store
-npm run build          # ~1-2 min
-npm start              # serves prebuilt pages on :3000
+supabase start                # starts local Postgres/Auth/Storage in Docker
+supabase db reset             # applies store/supabase/migrations/*.sql fresh
+npm run db:test:seed          # deterministic fixture data, see scripts/seed-test-data.mjs
+npm run build:test            # NODE_ENV=test -> Next loads .env.test, not .env.local
+npm run start:test             # serves prebuilt pages on :3000 against local DB
 ```
 
+`.env.test` (committed — only local Supabase CLI demo keys + dummy values,
+never real credentials) is what makes this safe: setting `NODE_ENV=test` makes
+Next.js skip `.env.local` entirely.
+
 Playwright's `webServer` config has `reuseExistingServer: true`, so it will use
-this server instead of spawning its own.
+this server instead of spawning its own — and its `command` is now
+`npm run build:test && npm run start:test` for the same reason.
 
 ## Verify the server before any run
 
@@ -32,19 +46,17 @@ If this prints `000`, the server is hung or down — kill the owning process
 Note: the server may bind IPv6-only; if IPv4 curl fails but the port shows a
 listener, test `http://[::1]:3000` before concluding it's down.
 
-## Env vars (Playwright does NOT read .env.local — only the Next server does)
+## Env vars (Playwright does NOT read env files directly — only the Next server does)
+
+`.env.test` already sets `ADMIN_PASSWORD` and `SAFEPAY_SECRET_KEY` for the
+local instance — no manual export step needed anymore, as long as the server
+was started via `npm run build:test && npm run start:test` (not plain
+`npm run build`/`npm start`, which reads `.env.local`).
 
 | Var | Needed by | Effect if missing |
 |---|---|---|
 | `ADMIN_PASSWORD` | `global.setup.ts` (admin project login) | setup throws, all admin tests fail |
 | `SAFEPAY_SECRET_KEY` | 1 signed-webhook test | that test skips (fine) |
-
-Export from `.env.local` without printing values:
-
-```bash
-cd store
-export $(grep -E '^(ADMIN_PASSWORD|SAFEPAY_SECRET_KEY)=' .env.local | xargs)
-```
 
 ## Running
 

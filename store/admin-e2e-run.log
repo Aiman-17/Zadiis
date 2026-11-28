@@ -1,0 +1,105 @@
+
+> store@0.1.0 test:e2e:admin
+> playwright test --project=admin
+
+
+[2mRunning [22m96[2m tests using [22m1[2m worker[22m
+
+[1A[2K[1/96] [setup] › tests\global.setup.ts:7:6 › authenticate as admin
+[1A[2K[2/96] [admin] › tests\admin\analytics.spec.ts:14:7 › Admin analytics dashboard › analytics page renders heading without page error
+[1A[2K[3/96] [admin] › tests\admin\analytics.spec.ts:23:7 › Admin analytics dashboard › all five tabs are present
+[1A[2K[4/96] [admin] › tests\admin\analytics.spec.ts:30:7 › Admin analytics dashboard › every tab switches without a client crash
+[1A[2K[5/96] [admin] › tests\admin\analytics.spec.ts:43:7 › Admin analytics dashboard › date range selector changes range without crash
+[1A[2K[6/96] [admin] › tests\admin\analytics.spec.ts:54:7 › Admin analytics dashboard › Revenue tab shows revenue figures or empty state — never an error page
+[1A[2K[7/96] [admin] › tests\admin\analytics.spec.ts:62:7 › Admin analytics dashboard › unauthenticated visit to analytics redirects to login
+[1A[2K[8/96] [admin] › tests\admin\analytics.spec.ts:71:7 › Admin analytics dashboard › Revenue tab shows the YoY widget in collapsed or expanded state
+[1A[2K[9/96] [admin] › tests\admin\analytics.spec.ts:78:7 › Admin analytics dashboard › Sales Performance tab shows the YoY widget in collapsed or expanded state
+[1A[2K[10/96] [admin] › tests\admin\analytics.spec.ts:86:7 › Admin analytics dashboard › Sales Performance tab shows Featured/New Arrival sales and badge lift sections
+[1A[2K[11/96] [admin] › tests\admin\analytics.spec.ts:96:7 › Admin analytics dashboard › Inventory tab shows the new row-level product table alongside existing content
+[1A[2K[12/96] [admin] › tests\admin\analytics.spec.ts:103:7 › Admin analytics dashboard › YoY widget state is unaffected by the range filter (regression: decoupled fetch)
+[1A[2K[13/96] [admin] › tests\admin\auth.spec.ts:9:7 › Admin auth guard › unauthenticated /admin redirects to /admin/login
+[1A[2K[14/96] [admin] › tests\admin\auth.spec.ts:14:7 › Admin auth guard › unauthenticated /admin/products redirects to /admin/login
+[1A[2K[15/96] [admin] › tests\admin\auth.spec.ts:19:7 › Admin auth guard › unauthenticated /admin/orders redirects to /admin/login
+[1A[2K[16/96] [admin] › tests\admin\auth.spec.ts:24:7 › Admin auth guard › login page renders password field and submit button
+[1A[2K[17/96] [admin] › tests\admin\auth.spec.ts:30:7 › Admin auth guard › wrong password shows Invalid password error
+[1A[2K[18/96] [admin] › tests\admin\auth.spec.ts:37:7 › Admin auth guard › correct password logs in and redirects to /admin
+[1A[2K[19/96] [admin] › tests\admin\auth.spec.ts:47:7 › Admin auth guard › logout returns to login page
+[1A[2K[20/96] [admin] › tests\admin\dark-mode.spec.ts:5:7 › Admin — Dark mode (US11) › toggling dark mode applies it across the panel and persists on reload
+[1A[2K[21/96] [admin] › tests\admin\inventory-stock-decrement.spec.ts:23:7 › Inventory — color-only variant stock decrement › ordering a color-only product decrements both stock_quantity and variant_stock[color]
+[1A[2K[22/96] [admin] › tests\admin\inventory.spec.ts:21:7 › Admin inventory (product edit) › product edit page shows stock quantity field
+[1A[2K[23/96] [admin] › tests\admin\inventory.spec.ts:28:7 › Admin inventory (product edit) › variant stock section is present
+[1A[2K[24/96] [admin] › tests\admin\inventory.spec.ts:37:7 › Admin inventory (product edit) › stock quantity input is editable
+[1A[2K[25/96] [admin] › tests\admin\inventory.spec.ts:51:7 › Admin inventory (product edit) › products list shows stock information
+[1A[2K[26/96] [admin] › tests\admin\invoices.spec.ts:11:7 › Admin invoices page › invoices page renders without error
+[1A[2K[27/96] [admin] › tests\admin\invoices.spec.ts:21:7 › Admin invoices page › invoice list shows records or an empty state
+[1A[2K[28/96] [admin] › tests\admin\invoices.spec.ts:31:7 › Admin invoices page › invoice print link opens print view
+[1A[2K[29/96] [admin] › tests\admin\invoices.spec.ts:48:7 › Admin invoices page › deleting an invoice asks for confirmation first
+[1A[2K[30/96] [admin] › tests\admin\invoices.spec.ts:63:7 › Admin invoices page › unauthenticated visit to invoices redirects to login
+[1A[2K[31/96] [admin] › tests\admin\merchandising-scoring.spec.ts:27:7 › Merchandising — Best Seller scoring (US2) › a product below the minimum sales floor never carries the Best Seller badge, even with a high score
+[1A[2K[32/96] [admin] › tests\admin\merchandising-scoring.spec.ts:40:7 › Merchandising — Best Seller scoring (US2) › a product meeting the minimum sales floor with the highest score in its comparison group carries the Best Seller badge
+[1A[2K[33/96] [admin] › tests\admin\merchandising-scoring.spec.ts:51:7 › Merchandising — Best Seller scoring (US2) › display count never exceeds the cap and is never padded with non-qualifying products
+[1A[2K[34/96] [admin] › tests\admin\merchandising-scoring.spec.ts:68:7 › Merchandising — Trending (US3) › Trending badge is driven entirely by trending_score — a product with score 0 never shows it
+[1A[2K[35/96] [admin] › tests\admin\merchandising-scoring.spec.ts:81:7 › Merchandising — Trending (US3) › admin product form no longer offers a permanent Trending toggle
+[1A[2K[36/96] [admin] › tests\admin\merchandising-scoring.spec.ts:88:7 › Merchandising — Just Dropped via restock event (US4) › restocking an existing product (stock increase via admin edit) makes it eligible for Just Dropped
+[1A[2K[37/96] [admin] › tests\admin\merchandising-scoring.spec.ts:113:7 › Merchandising — Just Dropped via restock event (US4) › a product with no restock in the freshness window does not appear in Just Dropped
+[1A[2K[38/96] [admin] › tests\admin\merchandising-scoring.spec.ts:129:7 › Merchandising — Featured (US5) › toggling a product Featured on then off correctly shows then hides it in the Featured section
+[1A[2K[39/96] [admin] › tests\admin\merchandising-scoring.spec.ts:160:7 › Merchandising — Featured (US5) › admin product form offers a Featured toggle with optional date fields
+[1A[2K[40/96] [admin] › tests\admin\merchandising-scoring.spec.ts:172:7 › Merchandising — retired manual flags (US6) › admin product form no longer offers permanent Best Seller or Trending toggles
+[1A[2K[41/96] [admin] › tests\admin\merchandising-scoring.spec.ts:178:7 › Merchandising — retired manual flags (US6) › admin edit product form no longer offers permanent Best Seller or Trending toggles
+[1A[2K[42/96] [admin] › tests\admin\mobile-long-press.spec.ts:22:7 › Admin — Mobile long-press row actions (US6) › products page hides archive icon by default at 375px, long-press reveals it
+[1A[2K[43/96] [admin] › tests\admin\mobile-long-press.spec.ts:33:7 › Admin — Mobile long-press row actions (US6) › notifications page hides archive/delete icons by default at 375px
+[1A[2K[44/96] [admin] › tests\admin\mobile-long-press.spec.ts:44:7 › Admin — Mobile long-press row actions — desktop unaffected › products page shows archive icon directly at desktop width
+[1A[2K[45/96] [admin] › tests\admin\notifications.spec.ts:11:7 › Admin notification center › notifications page renders heading without page error
+[1A[2K[46/96] [admin] › tests\admin\notifications.spec.ts:20:7 › Admin notification center › shows an empty state or notification rows, never an error page
+[1A[2K[47/96] [admin] › tests\admin\notifications.spec.ts:25:7 › Admin notification center › archived notifications section is collapsible
+[1A[2K[48/96] [admin] › tests\admin\notifications.spec.ts:36:7 › Admin notification center › permanent delete asks for confirmation before acting
+[1A[2K[49/96] [admin] › tests\admin\notifications.spec.ts:53:7 › Admin notification center › archive action removes a row from the active list
+[1A[2K[50/96] [admin] › tests\admin\notifications.spec.ts:79:7 › Admin notification center › bell/notifications nav badge reflects unread count without crashing the layout
+[1A[2K[51/96] [admin] › tests\admin\notifications.spec.ts:84:7 › Admin notification center › unauthenticated visit to notifications redirects to login
+[1A[2K[52/96] [admin] › tests\admin\orders.spec.ts:9:7 › Admin — Orders › orders page renders
+[1A[2K[53/96] [admin] › tests\admin\orders.spec.ts:13:7 › Admin — Orders › orders page shows the real status tab strip
+[1A[2K[54/96] [admin] › tests\admin\orders.spec.ts:24:7 › Admin — Orders › clicking an order opens order detail
+[1A[2K[55/96] [admin] › tests\admin\orders.spec.ts:39:7 › Admin — Orders › can change order status to Processing
+[1A[2K[56/96] [admin] › tests\admin\orders.spec.ts:58:7 › Admin — Orders › can mark order as Cancelled with reason
+[1A[2K[57/96] [admin] › tests\admin\orders.spec.ts:82:7 › Admin — Orders › cancelled order count updates in payments tab
+[1A[2K[58/96] [admin] › tests\admin\orders.spec.ts:92:7 › Admin — Dashboard › dashboard loads with KPI cards
+[1A[2K[59/96] [admin] › tests\admin\orders.spec.ts:97:7 › Admin — Dashboard › dashboard shows COD orders
+[1A[2K[60/96] [admin] › tests\admin\orders.spec.ts:106:7 › Admin — COD Management › COD page renders
+[1A[2K[61/96] [admin] › tests\admin\orders.spec.ts:111:7 › Admin — COD Management › COD page shows awaiting cash count
+[1A[2K[62/96] [admin] › tests\admin\orders.spec.ts:130:7 › Admin — Orders: Returns & Cancellations › Returns and Cancellations tabs are present
+[1A[2K[63/96] [admin] › tests\admin\orders.spec.ts:135:7 › Admin — Orders: Returns & Cancellations › Returns tab opens without error and shows requests or empty state
+[1A[2K[64/96] [admin] › tests\admin\orders.spec.ts:141:7 › Admin — Orders: Returns & Cancellations › Cancellations tab opens without error
+[1A[2K[65/96] [admin] › tests\admin\orders.spec.ts:147:7 › Admin — Orders: Returns & Cancellations › pending return request card shows actionable status
+[1A[2K[66/96] [admin] › tests\admin\payments.spec.ts:12:7 › Admin payments page › payments page renders heading and filter tabs
+[1A[2K[67/96] [admin] › tests\admin\payments.spec.ts:20:7 › Admin payments page › Paid filter shows only paid records or an empty state
+[1A[2K[68/96] [admin] › tests\admin\payments.spec.ts:34:7 › Admin payments page › Pending filter switches without error
+[1A[2K[69/96] [admin] › tests\admin\payments.spec.ts:41:7 › Admin payments page › archived payments section is collapsible
+[1A[2K[70/96] [admin] › tests\admin\payments.spec.ts:52:7 › Admin payments page › permanent delete asks for confirmation before acting
+[1A[2K[71/96] [admin] › tests\admin\payments.spec.ts:71:7 › Admin payments page › unauthenticated visit to payments redirects to login
+[1A[2K[72/96] [admin] › tests\admin\products.spec.ts:9:7 › Admin — Products › products list page renders
+[1A[2K[73/96] [admin] › tests\admin\products.spec.ts:13:7 › Admin — Products › Add New Product button is present
+[1A[2K[74/96] [admin] › tests\admin\products.spec.ts:21:7 › Admin — Products › product list shows product names
+[1A[2K[75/96] [admin] › tests\admin\products.spec.ts:29:7 › Admin — Products › create new product — form renders required fields
+[1A[2K[76/96] [admin] › tests\admin\products.spec.ts:42:7 › Admin — Products › new product form — is_new_arrival settings panel renders
+[1A[2K[77/96] [admin] › tests\admin\products.spec.ts:52:7 › Admin — Products › new product form — is_featured toggle renders
+[1A[2K[78/96] [admin] › tests\admin\products.spec.ts:62:7 › Admin — Products › new product form — no_restock toggle renders
+[1A[2K[79/96] [admin] › tests\admin\products.spec.ts:68:7 › Admin — Products › create product saves and redirects to product list
+[1A[2K[80/96] [admin] › tests\admin\products.spec.ts:95:7 › Admin — Products › edit product page loads with existing values
+[1A[2K[81/96] [admin] › tests\admin\products.spec.ts:110:7 › Admin — Products › edit product — is_featured toggle saves
+[1A[2K[82/96] [admin] › tests\admin\sales.spec.ts:11:7 › Admin sales page › sales page renders heading and New Sale action
+[1A[2K[83/96] [admin] › tests\admin\sales.spec.ts:17:7 › Admin sales page › New Sale opens the creation form
+[1A[2K[84/96] [admin] › tests\admin\sales.spec.ts:26:7 › Admin sales page › existing sales list shows status labels
+[1A[2K[85/96] [admin] › tests\admin\sales.spec.ts:34:7 › Admin sales page › active sale card is marked Active
+[1A[2K[86/96] [admin] › tests\admin\sales.spec.ts:42:7 › Admin sales page › unauthenticated visit to sales redirects to login
+[1A[2K[87/96] [admin] › tests\admin\settings.spec.ts:17:7 › Admin settings page › settings page renders heading and sections
+[1A[2K[88/96] [admin] › tests\admin\settings.spec.ts:24:7 › Admin settings page › delivery zones section lists city charge inputs
+[1A[2K[89/96] [admin] › tests\admin\settings.spec.ts:32:7 › Admin settings page › existing city charge input is editable
+[1A[2K[90/96] [admin] › tests\admin\settings.spec.ts:41:7 › Admin settings page › duplicate city is rejected client-side with alert
+[1A[2K[91/96] [admin] › tests\admin\settings.spec.ts:58:7 › Admin settings page › removing a city asks for confirmation first
+[1A[2K[92/96] [admin] › tests\admin\settings.spec.ts:73:7 › Admin settings page › unauthenticated visit to settings redirects to login
+[1A[2K[93/96] [admin] › tests\admin\slow-mover-consistency.spec.ts:10:7 › Admin — Slow Mover consistency (US9) › product list and sale-creation screen flag the same products as Slow Mover
+[1A[2K[94/96] [admin] › tests\admin\store-policy-toggles.spec.ts:30:7 › Admin — Store Policy Toggles (US3 free delivery, US4 cancellations) › free delivery and cancellation toggles render with default-enabled state
+[1A[2K[95/96] [admin] › tests\admin\store-policy-toggles.spec.ts:35:7 › Admin — Store Policy Toggles (US3 free delivery, US4 cancellations) › disabling free delivery removes it from checkout eligibility and homepage copy
+[1A[2K[96/96] [admin] › tests\admin\store-policy-toggles.spec.ts:56:7 › Admin — Store Policy Toggles (US3 free delivery, US4 cancellations) › disabling cancellations hides the footer link and blocks the cancel page
+[1A[2K[33m  8 skipped[39m
+[32m  88 passed[39m[2m (7.3m)[22m
